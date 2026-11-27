@@ -1,4 +1,4 @@
-# ClearCue — 0.1.0 alpha
+# ClearCue — 0.1.1
 
 <img src="Media/Icon.png" width="128" height="128" alt="ClearCue icon">
 
@@ -26,10 +26,11 @@ Interrupt detection uses a known class interrupt and the target's cast/channel i
 
 Cooldown and health/resource values flow into Blizzard duration/curve display APIs without converting protected combat values into Lua decisions. Unknown API behavior must still be tested in combat, instances and PvP. The addon never casts a spell and does not bypass protected actions.
 
-## Alpha limitations
+## Compatibility and limitations
 
-- Built for Retail interface 120100. Defensives, interrupts and keybindings have been tested in-game on a Frost Mage using EllesmereUI; other classes and setups still need validation.
+- Built for Retail interface 120105. Defensives, interrupts and keybindings have been tested in-game on a Frost Mage using EllesmereUI; other classes and setups still need validation.
 - Keybind lookup supports Blizzard and Ellesmere action buttons, including resolved spell macros. Other action-bar addons and complex macros may need defensive key overrides.
+- Single-Button Assistant slots are automatically excluded from keybind lookup so their changing recommendations cannot replace individual spell bindings.
 - No resource-pooling recommendation, movement substitution, aura bar, enemy counter, proc glow or empowered-stage override in this version.
 - Configured theme font changes are detected automatically within one second.
 - Font settings do not automatically import Ellesmere's sizes or outline preference.

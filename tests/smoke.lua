@@ -103,6 +103,33 @@ assert(C.frames[1].key.textValue=='S-1','main action key lookup')
 assert(C.frames[3].key.textValue=='C-2','spell macro key lookup')
 local nativeBinding=GetBindingKey
 local originalActionInfo,originalMacroSpell=GetActionInfo,GetMacroSpell
+-- An Ellesmere assistant slot is scanned before the real Blizzard spell slot.
+-- Changing its recommendation must never replace either real binding.
+local assistSpell=116
+EABButton13={commandName='ASSIST',GetAttribute=function(_,name) if name=='action' then return 13 end end}
+ActionButton3={action=13}
+GetActionInfo=function(slot)
+    if slot==13 then return 'spell',assistSpell,'assistedcombat' end
+    return originalActionInfo(slot)
+end
+GetBindingKey=function(command) if command=='ASSIST' or command=='ACTIONBUTTON3' then return '9' end return nativeBinding(command) end
+for _,useAPI in ipairs({true,false}) do
+    C_ActionBar=useAPI and {IsAssistedCombatAction=function(slot) return slot==13 end} or nil
+    for _,spell in ipairs({116,11426,116}) do
+        assistSpell=spell; C:ScanKeys(); C:Update()
+        assert(C.keys[116]=='S-1' and C.keys[11426]=='C-2','assistant changes preserve real bindings')
+        assert(C.frames[1].key.textValue=='S-1','recommendation retains real spell key')
+        for _,row in ipairs(C.bindingRows) do assert(row.slot~=13,'assistant omitted from binding report') end
+    end
+end
+C_ActionBar={IsAssistedCombatAction=function(slot) return slot==13 end}
+GetActionInfo=function(slot)
+    assert(slot~=13,'assistant detection precedes reading its changing contents')
+    return originalActionInfo(slot)
+end
+C:ScanKeys()
+C_ActionBar=nil; EABButton13=nil; ActionButton3=nil
+GetActionInfo=originalActionInfo; GetBindingKey=nativeBinding
 ActionButton6={action=6}; MultiBarBottomRightButton10={action=58}
 GetActionInfo=function(slot)
     if slot==6 then return 'macro',11426,'spell' end

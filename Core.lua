@@ -83,8 +83,15 @@ function C:ScanKeys()
     self.keysPending=false; self.keys={}; self.keyNames={}; self.bindingRows={}
     local function record(slot,command,buttonName)
         if not slot or not public(slot) or not command then return end
+        -- The single-button assistant reports a changing recommendation, not
+        -- a binding for that individual spell. Never cache its key as one.
+        if C_ActionBar and C_ActionBar.IsAssistedCombatAction then
+            local assisted=C_ActionBar.IsAssistedCombatAction(slot)
+            if not public(assisted) or assisted then return end
+        end
         local kind,id,subType=GetActionInfo(slot)
         if not public(kind) or not public(id) or not public(subType) then return end
+        if subType=="assistedcombat" then return end
         -- A spell-backed macro can already report its resolved spell ID.
         -- Only the older macro-index form needs GetMacroSpell.
         if kind=="macro" and subType~="spell" then
@@ -316,7 +323,7 @@ events:SetScript("OnEvent",function(_,event,name)
             elapsed=elapsed+dt; if elapsed<.1 then return end; elapsed=0
             C:Update()
         end)
-        print("ClearCue alpha loaded. /cc settings, /cc edit preview.")
+        print("ClearCue loaded. /cc settings, /cc edit preview.")
     elseif C.root then
         if event=="PLAYER_SPECIALIZATION_CHANGED" or event=="SPELLS_CHANGED" then
             C:BuildCurves()

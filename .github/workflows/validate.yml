@@ -1,0 +1,13 @@
+name: Validate
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y lua5.1
+      - run: |
+          luac5.1 -p Core.lua Options.lua Broker.lua tests/smoke.lua
+          lua5.1 tests/smoke.lua
