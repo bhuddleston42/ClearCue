@@ -1,9 +1,9 @@
-## Interface: 120105
+## Interface: 120107
 ## Title: ClearCue
 ## IconTexture: Interface\AddOns\ClearCue\Media\Icon.tga
 ## Notes: Readable combat recommendations and conditional reminders.
 ## Author: ClearCue contributors
-## Version: 0.1.1
+## Version: 0.1.2
 ## X-Curse-Project-ID: 1700643
 ## SavedVariables: ClearCueDB
 ## OptionalDeps: EllesmereUI, LibSharedMedia-3.0, LibDataBroker-1.1

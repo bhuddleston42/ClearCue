@@ -1,4 +1,4 @@
-# ClearCue — 0.1.1
+# ClearCue — 0.1.2
 
 <img src="Media/Icon.png" width="128" height="128" alt="ClearCue icon">
 
@@ -28,7 +28,7 @@ Cooldown and health/resource values flow into Blizzard duration/curve display AP
 
 ## Compatibility and limitations
 
-- Built for Retail interface 120105. Defensives, interrupts and keybindings have been tested in-game on a Frost Mage using EllesmereUI; other classes and setups still need validation.
+- Built for Retail interface 120107. Defensives, interrupts and keybindings have been tested in-game on a Frost Mage using EllesmereUI; other classes and setups still need validation.
 - Keybind lookup supports Blizzard and Ellesmere action buttons, including resolved spell macros. Other action-bar addons and complex macros may need defensive key overrides.
 - Single-Button Assistant slots are automatically excluded from keybind lookup so their changing recommendations cannot replace individual spell bindings.
 - No resource-pooling recommendation, movement substitution, aura bar, enemy counter, proc glow or empowered-stage override in this version.
